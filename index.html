@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title> Registration form </title>
+  <style>
+    body {
+      margin: 50px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1950&q=80") no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      background-color: cover;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .form-box {
+      background: rgba(255,255,255,0.8);
+      padding: 30px 30px;
+      border-radius: 12px;
+      width: 400px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin: 10px 0 5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #bbb;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    button {
+      width: 48%;
+      padding: 10px;
+      border: rgb(149, 134, 216);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+    }
+    .submit-btn {
+      background: #4caf50;
+      color: #fff;
+    }
+    .reset-btn {
+      background: #e53935;
+      color: #fff;
+    }
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .show-pass {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      justify-content: space-between;
+      margin-top: 5px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>Sign up here!!</h2>
+    <form id="signupForm">
+      <label>reg name</label>
+      <input type="text" id="regName" placeholder="Enter user name" required>
+
+      <label>Email</label>
+      <input type="email" id="userEmail" placeholder="Enter your Email here" required>
+
+      <label>Phone Number</label>
+      <input type="tel" id="phone" pattern="[0-9]{10}" placeholder="10-digit number" required>
+
+      <label>Password</label>
+      <input type="password" id="passwordInput" placeholder="Enter strong password" required>
+
+      <label>Confirm Password</label>
+      <input type="password" id="confirmInput" placeholder="Re-Enter password" required>
+
+      <div class="show-pass">
+        <input type="checkbox" id="togglePass">
+        <label>Show password</label>
+      </div>
+
+      <label>Date of Birth</label>
+      <input type="date" id="dob" required>
+
+      <label>Gender</label>
+      <select id="gender" required>
+        <option value="">-- Choose --</option>
+        <option>Male</option>
+        <option>Female</option>
+      </select>
+
+      <div class="error" id="msg"></div>
+
+      <div class="actions">
+        <button type="submit" class="submit-btn">Register</button>
+        <button type="reset" class="reset-btn">Clear</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("signupForm");
+    const passwordInput = document.getElementById("passwordInput");
+    const confirmInput = document.getElementById("confirmInput");
+    const msg = document.getElementById("msg");
+    //toggle password visibility
+    document.getElementById("togglePass").addEventListener("change", function() {
+      passwordInput.type = this.checked ? "text" : "password";
+      confirmInput.type = this.checked ? "text" : "password";
+    });
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      if (passwordInput.value !== confirmInput.value) {
+        msg.textContent = "Oops!! Passwords do not match! Try again!...";
+        return;
+      }
+
+      // Example: Simple age validation (at least 15 years old)
+      const birth = new Date(document.getElementById("dob").value);
+      const today = new Date();
+      const age = today.getFullYear() - birth.getFullYear();
+      if (age < 15) {
+        msg.textContent = "sorry!!, you need to be at least 15 years old to register...";
+        return;
+      }
+
+      msg.textContent = "";
+      alert("✅hooray!! Registration Completed! Welcome!!, " + document.getElementById("regName").value);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
